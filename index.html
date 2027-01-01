@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chaima Ezzine | عالمي الخاص</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090609;
+    color: #f7e9df;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --gold: #d9b77b;
+    --rose: #c47c89;
+    --dark: #090609;
+}
+
+/* NAME */
+
+.logo {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+    background: rgba(9,6,9,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #493022;
+    direction: ltr;
+}
+
+nav a {
+    color: #e8d4c7;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px 50px;
+    position: relative;
+    background:
+    radial-gradient(ellipse at center, #401725, #160a10 55%, #090609);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(217,183,123,.25);
+}
+
+.hero-content {
+    position: relative;
+    animation: appear 2s ease;
+}
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(45px, 10vw, 100px);
+    color: #f0d8b5;
+    font-weight: 400;
+    text-shadow: 0 0 30px #8f5c42;
+}
+
+.hero h2 {
+    color: #d9a5af;
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.hero p {
+    color: #c3a9a8;
+    margin-top: 20px;
+    line-height: 2.3;
+    font-size: 14px;
+}
+
+.btn {
+    margin-top: 35px;
+    padding: 13px 30px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    transition: .4s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: #10080a;
+    box-shadow: 0 0 30px #a27b49;
+}
+
+/* SECTIONS */
+
+section:not(.hero) {
+    padding: 110px 8%;
+    text-align: center;
+}
+
+.label {
+    color: var(--rose);
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(35px, 6vw, 60px);
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.text {
+    max-width: 650px;
+    margin: auto;
+    color: #c2ada9;
+    font-size: 14px;
+    line-height: 2.5;
+}
+
+/* ABOUT */
+
+.about {
+    background: linear-gradient(#090609, #190c13);
+}
+
+.about-card {
+    max-width: 800px;
+    margin: 40px auto 0;
+    padding: 45px 25px;
+    border: 1px solid rgba(217,183,123,.25);
+    background: rgba(255,255,255,.025);
+}
+
+.heart {
+    color: #d17b8a;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+/* DREAMS */
+
+.dreams {
+    background: #10080c;
+}
+
+.dream-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 45px auto;
+}
+
+.dream {
+    padding: 35px 20px;
+    border: 1px solid rgba(217,183,123,.2);
+    background: linear-gradient(145deg,#29121d,#10080c);
+    transition: .4s;
+}
+
+.dream:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+
+.dream span {
+    font-size: 35px;
+}
+
+.dream h3 {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 26px;
+    margin: 15px;
+}
+
+.dream p {
+    color: #c2adaa;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* SECRET */
+
+.secret {
+    background: radial-gradient(circle,#351523,#090609 75%);
+}
+
+.message-box {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px 20px;
+    border: 1px solid rgba(217,183,123,.3);
+}
+
+#secretMessage {
+    font-family: 'Amiri', serif;
+    color: #f0d2a7;
+    font-size: 25px;
+    line-height: 2;
+    min-height: 90px;
+    transition: .4s;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 15px;
+    background: #070507;
+    text-align: center;
+    border-top: 1px solid #493022;
+}
+
+footer h2 {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 30px;
+}
+
+footer p {
+    color: #a68d89;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* PARTICLES */
+
+.particle {
+    position: fixed;
+    bottom: -20px;
+    color: var(--gold);
+    pointer-events: none;
+    z-index: 200;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 12px;
+    }
+
+    nav a {
+        margin: 0 4px;
+        font-size: 10px;
+    }
+
+    section:not(.hero) {
+        padding: 80px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">CHAIMA EZZINE</div>
+
+    <div>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">عليّا</a>
+        <a href="#dreams">أحلامي</a>
+        <a href="#secret">مفاجأة</a>
+    </div>
+
+</nav>
+
+<!-- HOME -->
+
+<header class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            ✦ عالم خاص بيا ✦
+        </div>
+
+        <h1>CHAIMA EZZINE</h1>
+
+        <h2>موش كيف الناس الكل... عندي عالمي الخاص ♡</h2>
+
+        <p>
+            أهلا بيك في عالمي الصغير...
+            <br>
+            وين الجمال عندو معنى، والأحلام ما عندهاش حدود.
+        </p>
+
+        <button class="btn" onclick="discover()">
+            اكتشف عالمي ♡
+        </button>
+
+    </div>
+
+</header>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <p class="label">الفصل الأول</p>
+
+    <h2 class="section-title">
+        شكون هي شيماء؟
+    </h2>
+
+    <div class="about-card">
+
+        <div class="heart">♡</div>
+
+        <p class="text">
+            أنا شيماء الزين، وهاذا عالمي اللي اخترت
+            نعبّر فيه على روحي بطريقتي الخاصة.
+
+            نحب التفاصيل الصغيرة، الجمال، الأناقة
+            وكل حاجة فيها لمسة مختلفة.
+
+            نؤمن اللي كل إنسان عندو حكاية تستاهل تتحكى،
+            وهاذي حكايتي أنا. ✨
+        </p>
+
+    </div>
+
+</section>
+
+<!-- DREAMS -->
+
+<section class="dreams" id="dreams">
+
+    <p class="label">الفصل الثاني</p>
+
+    <h2 class="section-title">
+        عالمي وأحلامي
+    </h2>
+
+    <p class="text">
+        أحلام كبيرة، قلب يحب الجمال،
+        وروح ديما تحب تكتشف الجديد.
+    </p>
+
+    <div class="dream-grid">
+
+        <div class="dream">
+            <span>🌹</span>
+            <h3>الأناقة</h3>
+            <p>الجمال في التفاصيل الصغيرة.</p>
+        </div>
+
+        <div class="dream">
+            <span>✨</span>
+            <h3>الأحلام</h3>
+            <p>ديما نطمح للأحسن وما نوقفش.</p>
+        </div>
+
+        <div class="dream">
+            <span>🦋</span>
+            <h3>الحرية</h3>
+            <p>نكبر، نتبدّل، ونكون ديما روحي.</p>
+        </div>
+
+        <div class="dream">
+            <span>♡</span>
+            <h3>المحبة</h3>
+            <p>القلب الباهي أجمل حاجة في الدنيا.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECRET -->
+
+<section class="secret" id="secret">
+
+    <p class="label">الفصل الثالث</p>
+
+    <h2 class="section-title">
+        كلمة من القلب ♡
+    </h2>
+
+    <p class="text">
+        فما كلام يستحق يتقال في لحظة مميّزة...
+    </p>
+
+    <div class="message-box">
+
+        <p id="secretMessage">
+            اضغط واكتشف المفاجأة...
+        </p>
+
+        <button class="btn" onclick="showMessage()">
+            اكشف المفاجأة ✨
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>CHAIMA EZZINE</h2>
+
+    <p>اسمي، حكايتي، وعالمي الخاص ♡</p>
+
+    <p>صنعت بكل حب ✨</p>
+
+</footer>
+
+<script>
+
+// اكتشف عالمي
+
+function discover() {
+    document.getElementById("about").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// رسائل المفاجأة
+
+const messages = [
+    " أحلامك تستاهل أكثر من مجرد أمنيات. ♡",
+    "ديما آمن بروحك، راهو فيك برشا حاجات مميّزة.",
+    "موش لازم تكون كيف الناس الكل باش تكون مميّزة.",
+    "أجمل حاجة فيك هي إنك تكون إنتِ، موش نسخة من حتى حد.",
+    "خلي ضحكتك ديما حاضرة، وخلي أحلامك ديما كبيرة. ✨"
+];
+
+let index = 0;
+
+function showMessage() {
+
+    const box = document.getElementById("secretMessage");
+
+    box.style.opacity = "0";
+
+    setTimeout(() => {
+
+        box.textContent = messages[index];
+
+        box.style.opacity = "1";
+
+        index = (index + 1) % messages.length;
+
+    }, 300);
+}
+
+// نجيمات وقلوب متحركة
+
+function createParticle() {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.textContent =
+        Math.random() > 0.5 ? "✦" : "♡";
+
+    particle.style.left = Math.random() * 100 + "vw";
+
+    particle.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    particle.style.animationDuration =
+        (6 + Math.random() * 8) + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 14000);
+}
+
+setInterval(createParticle, 700);
+
+</script>
+
+</body>
+</html>
